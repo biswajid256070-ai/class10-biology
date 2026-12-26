@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ডায়াগ্রামে পড়া: ক্লাস ১০</title>
+<style>
+:root{--bg:#f1f6ee;--card:#fff;--ink:#18301f;--main:#236b3b;--line:#9cc4a6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101b13;--card:#1a2b1f;--ink:#e7f2e9;--line:#3d6248;color-scheme:dark}}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+main{max-width:560px;margin:auto;padding:14px}
+header{background:var(--main);color:#fff;border-radius:20px;padding:16px;text-align:center}
+h1{margin:0;font-size:1.4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button{font:inherit;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:8px;cursor:pointer}
+button.on{background:var(--main);color:#fff}
+details{margin:8px 0 0}
+summary{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+details>div{margin-left:14px;padding-left:12px;border-left:3px solid var(--line)}
+p.leaf{margin:8px 0 0;background:var(--card);border-radius:10px;padding:6px 12px;border:1px dashed var(--line)}
+#quiz button{display:block;width:100%;margin-top:6px}
+:root[data-theme="dark"]{--bg:#101b13;--card:#1a2b1f;--ink:#e7f2e9;--line:#3d6248;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f1f6ee;--card:#fff;--ink:#18301f;--line:#9cc4a6;color-scheme:light}
+input{box-sizing:border-box;width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card)}td,th{border:1px solid var(--line);padding:6px}
+svg g{animation:grow .6s both}svg g:nth-of-type(2){animation-delay:.2s}svg g:nth-of-type(3){animation-delay:.4s}svg g:nth-of-type(4){animation-delay:.6s}
+@keyframes grow{from{opacity:0}}
+progress{width:100%;height:14px;accent-color:var(--main)}
+body.hide summary,body.hide p.leaf{filter:blur(5px)}body.hide .seen{filter:none!important}
+.lv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;border-top:3px solid var(--line);padding-top:10px}
+.stem{width:3px;height:18px;background:var(--line);margin:auto}
+.lv button{flex:1;min-width:92px}
+body{background:radial-gradient(circle at top,#7cc98f33,transparent 60%) fixed,var(--bg)}
+header{background:linear-gradient(135deg,#1f7a4d,#0f4c75);padding:24px;box-shadow:0 10px 28px #0003}
+button,select{border-radius:16px!important;box-shadow:0 3px 10px #0000001a;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s}
+button:active{transform:scale(.95)}
+.grid button{font-weight:700;border-bottom:5px solid var(--c,#2f8f4e)}
+.grid button:nth-child(4n+2){--c:#2878c8}.grid button:nth-child(4n+3){--c:#e07a2f}.grid button:nth-child(4n){--c:#8e4fb0}
+button.on,.grid button.on{background:linear-gradient(135deg,#1f7a4d,#0f4c75);color:#fff}
+.lv{border-top-color:#2f8f4e;animation:pop .35s}
+.lv button{font-weight:700;border-top:5px solid #2f8f4e}
+.lv button:nth-child(4n+2){border-top-color:#2878c8}.lv button:nth-child(4n+3){border-top-color:#e07a2f}.lv button:nth-child(4n){border-top-color:#8e4fb0}
+.stem{background:#2f8f4e;border-radius:3px}
+summary,p.leaf,table{box-shadow:0 3px 10px #00000012}
+h3{border-left:5px solid #2f8f4e;padding-left:8px}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.grid[hidden]{display:none}
+h2{background:linear-gradient(135deg,#1f7a4d,#0f4c75);color:#fff;border-radius:14px;padding:10px 14px;font-size:1.15rem;margin-top:28px;scroll-margin-top:8px}
+a.yt{display:block;text-align:center;margin-top:10px;padding:12px;border-radius:16px;background:#c4161c;color:#fff;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<header><h1>🌳 ডায়াগ্রামে পড়া</h1>ক্লাস ১০ · জীববিজ্ঞান</header>
+<div class="grid" id="subs" hidden></div>
+<p><button onclick="dark()">🌓 ডার্ক/লাইট</button> <button onclick="document.body.classList.toggle('hide')">🙈 লুকিয়ে পরীক্ষা</button></p>
+<div id="tools" hidden><input id="find" placeholder="🔍 শব্দ লিখে খুঁজুন" oninput="find(this.value)">
+<p id="count"></p><progress id="bar" max="4" value="0"></progress></div>
+<div id="view"></div><div id="extra"></div>
+<div id="quiz"></div>
+<p style="text-align:center;font-weight:700">Developed by Abir</p>
+</main>
+<script>
+const subjects=['জীববিজ্ঞান','পদার্থবিজ্ঞান','রসায়ন','গণিত','উচ্চতর গণিত','বাংলা','ইংরেজি','আইসিটি','বাংলাদেশ ও বিশ্বপরিচয়','ধর্ম শিক্ষা','হিসাববিজ্ঞান','ফিন্যান্স ও ব্যাংকিং'];
+
+// নতুন অধ্যায় যোগ করতে এখানে লিখুন: ['শিরোনাম', [ভেতরের অংশ]]
+const trees={'জীববিজ্ঞান':['অধ্যায় ২: জীবকোষ ও টিস্যু',[
+ ['জীবকোষ',[
+  ['আদি কোষ: সুগঠিত নিউক্লিয়াস নেই (যেমন ব্যাকটেরিয়া)',[]],
+  ['প্রকৃত কোষ: সুগঠিত নিউক্লিয়াস আছে',[['দেহকোষ: দেহ গঠন করে',[]],['জননকোষ: প্রজননে অংশ নেয়',[]]]]
+ ]],
+ ['কোষের অঙ্গাণু',[
+  ['কোষপ্রাচীর: উদ্ভিদ কোষকে আকার ও সুরক্ষা দেয়',[]],
+  ['কোষঝিল্লি: পদার্থের যাতায়াত নিয়ন্ত্রণ করে',[]],
+  ['মাইটোকন্ড্রিয়া: শক্তি উৎপাদন করে',[]],
+  ['প্লাস্টিড',[['ক্লোরোপ্লাস্ট: সবুজ, খাদ্য তৈরি করে',[]],['ক্রোমোপ্লাস্ট: ফুল ও ফলের রং',[]],['লিউকোপ্লাস্ট: বর্ণহীন, খাদ্য জমা রাখে',[]]]],
+  ['রাইবোজোম: প্রোটিন তৈরি করে',[]],
+  ['লাইসোজোম: জীবাণু ধ্বংস করে',[]],
+  ['নিউক্লিয়াস: কোষের কাজ নিয়ন্ত্রণ করে',[['নিউক্লিয়ার ঝিল্লি',[]],['নিউক্লিওপ্লাজম',[]],['নিউক্লিওলাস',[]],['ক্রোমাটিন তন্তু',[]]]]
+ ]],
+ ['উদ্ভিদ টিস্যু',[
+  ['সরল টিস্যু',[['প্যারেনকাইমা: খাদ্য তৈরি ও সঞ্চয়',[]],['কোলেনকাইমা: নমনীয় দৃঢ়তা',[]],['স্ক্লেরেনকাইমা: শক্ত গঠন',[]]]],
+  ['জটিল টিস্যু',[['জাইলেম: পানি পরিবহন',[]],['ফ্লোয়েম: খাদ্য পরিবহন',[]]]]
+ ]],
+ ['প্রাণী টিস্যু',[['আবরণী: ঢেকে রাখে',[]],['যোজক: যুক্ত করে',[]],['পেশি: নড়াচড়া',[]],['স্নায়ু: সংকেত বহন',[]]]]
+]]};
+
+const quizzes={'জীববিজ্ঞান':[['কোষে শক্তি উৎপাদন করে কোনটি?',['রাইবোজোম','মাইটোকন্ড্রিয়া','লাইসোজোম'],1],['পানি পরিবহন করে কোনটি?',['জাইলেম','ফ্লোয়েম','প্যারেনকাইমা'],0],['প্রোটিন তৈরি হয় কোথায়?',['কোষপ্রাচীর','প্লাস্টিড','রাইবোজোম'],2]]};
+
+function node([title,kids],open){
+ if(!kids.length){const p=document.createElement('p');p.className='leaf';p.textContent=title;return p}
+ const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('div');
+ d.open=!!open;s.textContent=icon(title)+title;kids.forEach(k=>b.append(node(k)));d.append(s,b);return d;
+}
+function drawTree([title,kids]){
+ const pos=[[85,70],[275,70],[70,165],[290,165]];
+ let s='<svg viewBox="0 0 360 360" width="100%" role="img" aria-label="'+title+'"><path d="M165 320 Q178 230 170 180 L190 180 Q182 230 195 320 Z" fill="#8a5a32"/>';
+ pos.forEach(([x,y])=>s+='<path d="M180 '+(y+75)+' Q180 '+y+' '+x+' '+y+'" stroke="#8a5a32" stroke-width="9" fill="none"/>');
+ kids.slice(0,4).forEach((k,i)=>{const [x,y]=pos[i];s+='<g data-i="'+i+'" style="cursor:pointer"><ellipse cx="'+x+'" cy="'+y+'" rx="68" ry="38" fill="#2f8f4e"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="#fff" font-size="14">'+k[0]+'</text></g>'});
+ s+='<rect x="90" y="315" width="180" height="34" rx="17" fill="#236b3b"/><text x="180" y="337" text-anchor="middle" fill="#fff" font-size="14">জীবকোষ ও টিস্যু</text></svg>';
+ const d=document.createElement('div');d.innerHTML=s;
+ d.querySelectorAll('g').forEach(g=>g.onclick=()=>{const t=document.querySelectorAll('#view section>details>div>details')[g.dataset.i];t.open=true;t.scrollIntoView({behavior:'smooth'})});
+ return d;
+}
+const icons={'জীবকোষ':'🦠','কোষের অঙ্গাণু':'⚙️','উদ্ভিদ টিস্যু':'🌿','প্রাণী টিস্যু':'🐾','মাইটো':'⚡','জাইলেম':'💧','ফ্লোয়েম':'🍃','নিউক্লিয়াস':'🧠','পেশি':'💪'};
+const icon=t=>{const k=Object.keys(icons).find(k=>t.startsWith(k));return k?icons[k]+' ':''};
+let seen=[];try{seen=JSON.parse(localStorage.getItem('seen10'))||[]}catch(e){}
+function progressDraw(){document.getElementById('bar').value=seen.length;document.getElementById('count').textContent='পড়েছি: '+seen.length+'/4'}
+function ticks(){document.querySelectorAll('#view>details>div>details').forEach((d,i)=>{const b=document.createElement('button'),set=()=>b.textContent=seen.includes(i)?'✅ পড়েছি':'⬜ পড়া হলে টিক দিন';
+ b.onclick=()=>{seen=seen.includes(i)?seen.filter(x=>x!==i):[...seen,i];try{localStorage.setItem('seen10',JSON.stringify(seen))}catch(e){}set();progressDraw()};set();d.lastChild.append(b)});progressDraw()}
+document.addEventListener('click',e=>{const t=e.target.closest('summary,p.leaf');if(t&&document.body.classList.contains('hide'))t.classList.add('seen')});
+function find(q){document.querySelectorAll('#view p.leaf,#view summary').forEach(el=>{const hit=q.trim()&&el.textContent.includes(q.trim());el.style.background=hit?'#ffd95a':'';el.style.color=hit?'#000':'';if(hit)for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true})}
+function dark(){const r=document.documentElement,now=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.theme=now==='dark'?'light':'dark'}
+function savePic(){const s=document.querySelector('#view svg'),c=s.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',1080);c.setAttribute('height',1080);
+ c.querySelectorAll('g').forEach(g=>g.style.animation='none');const img=new Image();img.onload=()=>{const k=document.createElement('canvas');k.width=k.height=1080;const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1080,1080);x.drawImage(img,0,0);const a=document.createElement('a');a.href=k.toDataURL();a.download='tree.png';a.click()};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))}
+const parts={wall:'কোষপ্রাচীর: আকার ও সুরক্ষা দেয়',mem:'কোষঝিল্লি: যাতায়াত নিয়ন্ত্রণ করে',nuc:'নিউক্লিয়াস: কোষের কাজ নিয়ন্ত্রণ করে',chl:'ক্লোরোপ্লাস্ট: খাদ্য তৈরি করে',mit:'মাইটোকন্ড্রিয়া: শক্তি উৎপাদন করে',vac:'কোষগহ্বর: কোষরস জমা রাখে'};
+function extras(){const x=document.getElementById('extra');x.innerHTML=`<button onclick="savePic()">📥 গাছের ছবি সেভ করুন</button>
+<h3>উদ্ভিদ কোষ (অংশে চাপুন)</h3><svg viewBox="0 0 300 200" width="100%">
+<rect data-p="wall" x="5" y="5" width="290" height="190" rx="30" fill="#6fae5c"/><rect data-p="mem" x="18" y="18" width="264" height="164" rx="24" fill="#dff0c8"/>
+<ellipse data-p="vac" cx="180" cy="105" rx="70" ry="48" fill="#a9d8f0"/><circle data-p="nuc" cx="75" cy="75" r="30" fill="#9b5fb5"/>
+<ellipse data-p="chl" cx="75" cy="145" rx="32" ry="17" fill="#2f8f4e"/><ellipse data-p="mit" cx="185" cy="40" rx="32" ry="14" fill="#e8823a"/></svg>
+<p class="leaf" id="info">কোনো অংশে চাপুন</p>
+<h3>তুলনা</h3><table><tr><th>জাইলেম</th><th>ফ্লোয়েম</th></tr><tr><td>পানি ও খনিজ পরিবহন</td><td>তৈরি খাদ্য পরিবহন</td></tr></table><br>
+<table><tr><th>উদ্ভিদ কোষ</th><th>প্রাণী কোষ</th></tr><tr><td>কোষপ্রাচীর আছে</td><td>কোষপ্রাচীর নেই</td></tr><tr><td>সাধারণত প্লাস্টিড আছে</td><td>সাধারণত প্লাস্টিড নেই</td></tr></table>
+<h3>অনুশীলনের প্রশ্ন</h3><ol><li>আদি কোষ ও প্রকৃত কোষের পার্থক্য লেখো।</li><li>মাইটোকন্ড্রিয়াকে শক্তিঘর বলা হয় কেন?</li><li>সরল টিস্যু কত প্রকার? বর্ণনা করো।</li></ol>`;
+ x.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>x.querySelector('#info').textContent=parts[e.dataset.p])}
+const cell=['উদ্ভিদ কোষ',[['কোষপ্রাচীর',[['মধ্য পর্দা'],['প্রাথমিক প্রাচীর'],['সেকেন্ডারি প্রাচীর']]],
+['প্রোটোপ্লাস্ট',[['কোষঝিল্লি'],['সাইটোপ্লাজম',[['প্লাস্টিড',[['ক্লোরোপ্লাস্ট'],['ক্রোমোপ্লাস্ট'],['লিউকোপ্লাস্ট']]],['মাইটোকন্ড্রিয়া'],['রাইবোজোম'],['কোষগহ্বর']]],['নিউক্লিয়াস',[['ঝিল্লি'],['নিউক্লিওপ্লাজম'],['নিউক্লিওলাস'],['ক্রোমাটিন']]]]]]];
+function level(box,list){
+ const w=document.createElement('div'),row=document.createElement('div'),next=document.createElement('div');row.className='lv';
+ list.forEach(([name,kids])=>{const b=document.createElement('button');b.textContent=name+(kids?' ▾':'');
+  b.onclick=()=>{[...row.children].forEach(z=>z.className='');b.className='on';next.textContent='';
+   if(kids){const s=document.createElement('div');s.className='stem';next.append(s);level(next,kids);next.scrollIntoView({behavior:'smooth',block:'nearest'})}};row.append(b)});
+ w.append(row,next);box.append(w);
+}
+function cellMap(){const x=document.getElementById('extra'),d=document.createElement('div');d.innerHTML='<h3>উদ্ভিদ কোষের ডায়াগ্রাম (চাপতে থাকুন)</h3>';level(d,[cell]);x.prepend(d)}
+function show(name,btn){
+ document.querySelectorAll('#subs button').forEach(b=>b.className=b===btn?'on':'');
+ const v=document.getElementById('view'),q=document.getElementById('quiz');q.textContent='';document.getElementById('extra').textContent='';document.getElementById('tools').hidden=!trees[name];
+ if(!trees[name]){v.innerHTML='<p class="leaf">এই বিষয়ের অধ্যায় শিগগিরই যোগ হবে।</p>';return}
+ v.textContent='';v.append(drawTree(trees[name]),node(trees[name],true));
+ (quizzes[name]||[]).forEach(([text,opts,right])=>{
+  const h=document.createElement('h3');h.textContent=text;q.append(h);
+  opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>b.textContent=o+(i===right?' ✅':' ❌');q.append(b)});
+ });
+ ticks();extras();cellMap();
+ let score=0;const sc=document.createElement('h3'),say=()=>sc.textContent='স্কোর: '+score+'/'+quizzes[name].length;say();q.append(sc);
+ let row=-1;q.querySelectorAll('button').forEach((b,n)=>{const i=n%3,qn=Math.floor(n/3);b.onclick=()=>{const all=[...q.querySelectorAll('button')].slice(qn*3,qn*3+3);if(all.some(z=>z.disabled))return;const ok=i===quizzes[name][qn][2];if(ok)score++;b.textContent+=ok?' ✅':' ❌';all.forEach(z=>z.disabled=true);say()}});
+ v.scrollIntoView({behavior:'smooth'});
+}
+const BIO=`১. জীবন পাঠ
+জীববিজ্ঞানের শাখা:ভৌত (অঙ্গসংস্থান, শারীরবিদ্যা, বংশগতিবিদ্যা),ফলিত (চিকিৎসা, কৃষি, জীবপ্রযুক্তি)
+পাঁচ রাজ্য:মনেরা,প্রোটিস্টা,ফানজাই,প্লান্টি,অ্যানিম্যালিয়া
+শ্রেণিবিন্যাসের ধাপ:রাজ্য,পর্ব,শ্রেণি,বর্গ,গোত্র,গণ,প্রজাতি
+৩. কোষ বিভাজন
+অ্যামাইটোসিস:সরাসরি বিভাজন
+মাইটোসিস:প্রোফেজ,প্রো-মেটাফেজ,মেটাফেজ,অ্যানাফেজ,টেলোফেজ
+মিয়োসিস:জনন মাতৃকোষে ঘটে,চারটি অপত্য কোষ,ক্রোমোসোম অর্ধেক হয়
+৪. জীবনীশক্তি
+ATP:জৈবমুদ্রা
+সালোকসংশ্লেষণ:আলোক পর্যায়,অন্ধকার পর্যায় (C3, C4 চক্র)
+শ্বসন:সবাত (গ্লাইকোলাইসিস, অ্যাসিটাইল কো-এ, ক্রেবস চক্র, ইলেকট্রন প্রবাহ),অবাত
+৫. খাদ্য, পুষ্টি এবং পরিপাক
+খাদ্য উপাদান:শর্করা,আমিষ,স্নেহ,ভিটামিন,খনিজ লবণ,পানি
+পৌষ্টিক নালি:মুখ,গলবিল,অন্ননালি,পাকস্থলী,ক্ষুদ্রান্ত্র,বৃহদন্ত্র,পায়ু
+পরিপাক গ্রন্থি:লালাগ্রন্থি,যকৃৎ,অগ্ন্যাশয়
+৬. জীবে পরিবহন
+উদ্ভিদে:অভিস্রবণ,ব্যাপন,প্রস্বেদন,জাইলেম (পানি),ফ্লোয়েম (খাদ্য)
+রক্ত:রক্তরস,লোহিত কণিকা,শ্বেত কণিকা,অণুচক্রিকা
+হৃদপিণ্ড:ডান অলিন্দ,ডান নিলয়,বাম অলিন্দ,বাম নিলয়
+রক্তনালি:ধমনি,শিরা,কৈশিক নালি
+৭. গ্যাসীয় বিনিময়
+উদ্ভিদে:পত্ররন্ধ্র,লেন্টিসেল
+মানুষের শ্বসনতন্ত্র:নাক,গলনালি,স্বরযন্ত্র,শ্বাসনালি,ব্রঙ্কাস,ফুসফুস (অ্যালভিওলাস),মধ্যচ্ছদা
+রোগ:অ্যাজমা,ব্রংকাইটিস,নিউমোনিয়া,যক্ষ্মা
+৮. রেচন প্রক্রিয়া
+রেচনতন্ত্র:বৃক্ক,ইউরেটার,মূত্রথলি,মূত্রনালি
+নেফ্রন:রেনাল করপাসল (গ্লোমেরুলাস, বোম্যান্স ক্যাপসুল),রেনাল টিউব্যুল
+বৃক্কের সমস্যা:পাথর,বিকল,ডায়ালাইসিস (চিকিৎসা)
+৯. দৃঢ়তা প্রদান ও চলন
+কঙ্কাল:অস্থি,তরুণাস্থি
+অস্থিসন্ধি:নিশ্চল,ঈষৎ সচল,পূর্ণ সচল
+সংযোজক:টেনডন (পেশি-অস্থি),লিগামেন্ট (অস্থি-অস্থি)
+রোগ:অস্টিওপোরোসিস,আর্থ্রাইটিস
+১০. সমন্বয়
+উদ্ভিদ হরমোন:অক্সিন,জিবেরেলিন,সাইটোকাইনিন,অ্যাবসিসিক অ্যাসিড,ইথিলিন
+স্নায়ুতন্ত্র:কেন্দ্রীয় (মস্তিষ্ক, সুষুম্না কাণ্ড),প্রান্তীয়,স্বয়ংক্রিয়
+প্রাণী হরমোন:থাইরক্সিন,ইনসুলিন,অ্যাড্রেনালিন
+১১. জীবের প্রজনন
+প্রকার:অযৌন,যৌন
+ফুলের অংশ:বৃতি,দলমণ্ডল,পুংস্তবক,স্ত্রীস্তবক
+ধাপ:পরাগায়ন,নিষেক,ফল ও বীজ গঠন
+১২. জীবের বংশগতি ও বিবর্তন
+বংশগতিবস্তু:ক্রোমোসোম,DNA,RNA,জিন
+সমস্যা:বর্ণান্ধতা,থ্যালাসেমিয়া
+বিবর্তন:ল্যামার্কের মতবাদ,ডারউইনের প্রাকৃতিক নির্বাচন
+১৩. জীবের পরিবেশ
+বাস্তুতন্ত্রের উপাদান:অজীব,উৎপাদক,খাদক,বিয়োজক
+শক্তিপ্রবাহ:খাদ্যশৃঙ্খল,খাদ্যজাল,ট্রফিক লেভেল
+জীববৈচিত্র্য:প্রজাতিগত,বংশগতীয়,বাস্তুসংস্থানগত
+১৪. জীবপ্রযুক্তি
+টিস্যু কালচার:এক্সপ্ল্যান্ট,ক্যালাস,অনুচারা
+জিন প্রকৌশল:রিকম্বিন্যান্ট DNA,GMO
+ব্যবহার:কৃষি,চিকিৎসা,পরিবেশ`.split('\n').reduce((a,l)=>{if(/^[০-৯]+\. /.test(l))a.push([l,[]]);else{const [t,r]=l.split(':');a[a.length-1][1].push([t,r.split(/,(?![^()]*\))/).map(x=>[x])])}return a},[]);
+BIO.splice(1,0,['২. জীবকোষ ও টিস্যু']);
+const SUG=`জীববিজ্ঞানের শাখাগুলো উদাহরণসহ|দ্বিপদ নামকরণ ও এর নিয়ম|পাঁচ রাজ্য শ্রেণিবিন্যাস
+মাইটোকন্ড্রিয়া ও প্লাস্টিডের গঠন-কাজ|উদ্ভিদ ও প্রাণী কোষের পার্থক্য|জাইলেম ও ফ্লোয়েম
+মাইটোসিসের ধাপ চিত্রসহ|মিয়োসিস কেন গুরুত্বপূর্ণ|মাইটোসিস ও মিয়োসিসের পার্থক্য
+সালোকসংশ্লেষণের প্রক্রিয়া|সবাত ও অবাত শ্বসনের পার্থক্য|ATP কেন জৈবমুদ্রা
+BMI ও সুষম খাদ্য|পরিপাক প্রক্রিয়া|যকৃতের কাজ
+প্রস্বেদন|হৃদপিণ্ডের গঠন ও রক্ত সঞ্চালন|রক্তের গ্রুপ
+পত্ররন্ধ্র|ফুসফুসে গ্যাস বিনিময়|অ্যাজমা ও যক্ষ্মা
+নেফ্রনের গঠন চিত্রসহ|মূত্র তৈরির প্রক্রিয়া|ডায়ালাইসিস
+অস্থি ও তরুণাস্থির পার্থক্য|সাইনোভিয়াল অস্থিসন্ধি|টেনডন ও লিগামেন্ট
+উদ্ভিদ হরমোনের কাজ|নিউরনের গঠন|প্রতিবর্ত ক্রিয়া
+ফুলের গঠন|পরাগায়ন ও নিষেক|এইডস ও প্রতিরোধ
+DNA এর গঠন|বর্ণান্ধতা ও থ্যালাসেমিয়া|ডারউইনের মতবাদ
+খাদ্যশৃঙ্খল ও খাদ্যজাল|শক্তিপ্রবাহ|জীববৈচিত্র্য সংরক্ষণ
+টিস্যু কালচারের ধাপ|রিকম্বিন্যান্ট DNA প্রযুক্তি|GMO এর ব্যবহার`.split('\n');
+const DESC=`জীববিজ্ঞান হলো জীবনের বিজ্ঞান। ভৌত শাখায় জীবের গঠন ও কাজের তত্ত্ব, আর ফলিত শাখায় তার প্রয়োগ আলোচনা করা হয়। অসংখ্য জীবকে সহজে চেনার জন্য শ্রেণিবিন্যাস করা হয়। ক্যারোলাস লিনিয়াস দ্বিপদ নামকরণ প্রবর্তন করেন, যেখানে প্রথম অংশ গণ ও দ্বিতীয় অংশ প্রজাতি। যেমন মানুষ: Homo sapiens।
+কোষ জীবদেহের গঠন ও কাজের একক। আদি কোষে সুগঠিত নিউক্লিয়াস থাকে না, প্রকৃত কোষে থাকে। প্রতিটি অঙ্গাণুর আলাদা কাজ আছে, যেমন মাইটোকন্ড্রিয়া শক্তি আর রাইবোজোম প্রোটিন তৈরি করে। একই উৎস থেকে সৃষ্ট ও একই কাজ করা কোষগুচ্ছ হলো টিস্যু।
+কোষ বিভাজনে জীবের বৃদ্ধি ও প্রজনন হয়। অ্যামাইটোসিসে কোষ সরাসরি ভাগ হয়। মাইটোসিস দেহকোষে ঘটে এবং সমান ক্রোমোসোমের দুটি অপত্য কোষ হয়। মিয়োসিসে চারটি কোষ হয় ও ক্রোমোসোম অর্ধেক হয়ে যায়, ফলে বংশ পরম্পরায় সংখ্যা ঠিক থাকে।
+জীবের সব কাজে শক্তি লাগে, যা ATP-তে জমা থাকে। সবুজ উদ্ভিদ সূর্যের আলো, পানি ও কার্বন ডাই-অক্সাইড থেকে গ্লুকোজ তৈরি করে ও অক্সিজেন ছাড়ে। শ্বসনে সেই খাদ্য ভেঙে শক্তি মুক্ত হয়। অক্সিজেনসহ হলে সবাত, অক্সিজেন ছাড়া হলে অবাত শ্বসন।
+সুস্থ থাকতে ছয় রকম খাদ্য উপাদান সঠিক অনুপাতে দরকার। পরিপাকে জটিল খাদ্য ভেঙে শোষণযোগ্য সরল অণু হয়। এ কাজ মুখ থেকে শুরু হয় এবং বেশিরভাগ শোষণ ক্ষুদ্রান্ত্রে ঘটে। যকৃৎ পিত্ত তৈরি করে, অগ্ন্যাশয় এনজাইম ও ইনসুলিন দেয়।
+উদ্ভিদ মূল দিয়ে পানি ও খনিজ শোষণ করে জাইলেমের মাধ্যমে ওপরে তোলে, আর ফ্লোয়েম খাদ্য ছড়িয়ে দেয়। মানুষের দেহে হৃদপিণ্ড পাম্পের মতো রক্ত পাঠায়। চার প্রকোষ্ঠের হৃদপিণ্ড থেকে ধমনি রক্ত নিয়ে যায়, শিরা ফিরিয়ে আনে। রক্তের গ্রুপ A, B, AB ও O।
+গ্যাসীয় বিনিময় হলো অক্সিজেন নেওয়া ও কার্বন ডাই-অক্সাইড ছাড়া। উদ্ভিদে এটি মূলত পত্ররন্ধ্র ও লেন্টিসেলে হয়। মানুষের ফুসফুসের অ্যালভিওলাসে ব্যাপনের মাধ্যমে গ্যাস আদান-প্রদান হয়। ধূমপান ও দূষণ ফুসফুসের রোগ বাড়ায়।
+দেহের নাইট্রোজেনঘটিত বর্জ্য বের করাই রেচন। বৃক্কের গঠন ও কাজের একক নেফ্রন। গ্লোমেরুলাসে রক্ত ছাঁকা হয় এবং টিউব্যুলে দরকারি পদার্থ আবার শোষিত হয়, বাকিটা মূত্র। বৃক্ক বিকল হলে ডায়ালাইসিস বা প্রতিস্থাপন লাগে।
+কঙ্কাল দেহকে আকার ও সুরক্ষা দেয় এবং চলনে সাহায্য করে। অস্থি শক্ত, তরুণাস্থি নমনীয়। অস্থিসন্ধিতে হাড়গুলো যুক্ত থাকে। টেনডন পেশিকে হাড়ের সাথে, আর লিগামেন্ট হাড়কে হাড়ের সাথে বাঁধে। ক্যালসিয়ামের অভাবে হাড় দুর্বল হয়।
+দেহের বিভিন্ন কাজের মধ্যে মিল রাখাই সমন্বয়। উদ্ভিদে হরমোন বৃদ্ধি, ফুল ফোটা ও ফল পাকা নিয়ন্ত্রণ করে। প্রাণীতে স্নায়ুতন্ত্র দ্রুত আর হরমোন ধীরে কাজ করে। স্নায়ুতন্ত্রের একক নিউরন। হঠাৎ উদ্দীপনায় তাৎক্ষণিক সাড়া হলো প্রতিবর্ত ক্রিয়া।
+প্রজননের মাধ্যমে জীব বংশ রক্ষা করে। অযৌন প্রজননে গ্যামেট লাগে না, যৌন প্রজননে দুটি গ্যামেট মিলিত হয়। ফুলের পরাগরেণু গর্ভমুণ্ডে পৌঁছানো পরাগায়ন। এরপর নিষেকে ডিম্বক বীজে ও গর্ভাশয় ফলে পরিণত হয়।
+মা-বাবার বৈশিষ্ট্য সন্তানে যাওয়াই বংশগতি, যার ধারক DNA-তে থাকা জিন। গ্রেগর মেন্ডেলকে বংশগতিবিদ্যার জনক বলা হয়। জিনের ত্রুটিতে বর্ণান্ধতা ও থ্যালাসেমিয়া হতে পারে। দীর্ঘ সময়ে জীবের ধীর পরিবর্তন হলো বিবর্তন।
+পরিবেশে জীব ও জড় উপাদান মিলে বাস্তুতন্ত্র গড়ে। উৎপাদক খাদ্য তৈরি করে, খাদক তা খায় এবং বিয়োজক মৃতদেহ পচায়। খাদ্যশৃঙ্খলের প্রতিটি ধাপে শক্তি কমে যায়। তাই জীববৈচিত্র্য রক্ষা করা জরুরি।
+জীব বা জীবকোষ ব্যবহার করে মানুষের উপকারী কিছু তৈরি করাই জীবপ্রযুক্তি। টিস্যু কালচারে অল্প অংশ থেকে জীবাণুমুক্ত পরিবেশে অনেক চারা হয়। জিন প্রকৌশলে কাঙ্ক্ষিত জিন স্থানান্তর করা হয়। এভাবে ইনসুলিন ও উন্নত ফসল তৈরি হচ্ছে।`.split('\n');
+function chapters(){
+ show('জীববিজ্ঞান',null);const v=document.getElementById('view'),rich=[...v.childNodes];v.textContent='';
+ const toc=document.createElement('div');toc.className='grid';v.append(toc);
+ BIO.forEach(([t,k],i)=>{const sec=document.createElement('section'),head=document.createElement('h2');head.textContent='অধ্যায় '+t;sec.append(head);const ds=document.createElement('p');ds.className='leaf';ds.textContent='📖 '+DESC[i];sec.append(ds);
+  const go=document.createElement('button');go.textContent=t;go.onclick=()=>sec.scrollIntoView({behavior:'smooth'});toc.append(go);
+  if(i===1)sec.append(...rich,document.getElementById('extra'),document.getElementById('quiz'));
+  else{level(sec,[[t.replace(/^[০-৯]+\. /,''),k]]);sec.querySelector('button').click()}
+  const s=document.createElement('div');s.className='leaf';s.innerHTML='<h3>⭐ পরীক্ষার সাজেশন</h3><ol>'+SUG[i].split('|').map(q=>'<li>'+q+'</li>').join('')+'</ol>';sec.append(s);
+  const y=document.createElement('a');y.className='yt';y.target='_blank';y.rel='noopener';y.textContent='▶️ এই অধ্যায়ের ভিডিও দেখুন';
+  y.href='https://www.youtube.com/results?search_query='+encodeURIComponent('SSC ক্লাস ৯-১০ জীববিজ্ঞান অধ্যায় '+t);sec.append(y);v.append(sec)});
+}
+subjects.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>n==='জীববিজ্ঞান'?chapters(b):show(n,b);document.getElementById('subs').append(b)});
+chapters();setTimeout(()=>scrollTo(0,0),100);
+</script>
+</body>
+</html>
