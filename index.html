@@ -384,5 +384,55 @@ q.oninput=()=>{list.textContent='';const t=q.value.trim().toLowerCase();if(!t)re
 const up=document.createElement('button');up.textContent='⬆️ উপরে যান';up.style.cssText='position:fixed;right:14px;bottom:18px;z-index:50;background:#1f7a4d;color:#fff;padding:0 16px;display:none';
 up.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.append(up);addEventListener('scroll',()=>up.style.display=scrollY>500?'block':'none');})();
 </script>
+<div id="gate10" style="position:fixed;inset:0;z-index:90;background:var(--bg);overflow:auto;padding:24px;text-align:center">
+<div style="max-width:420px;margin:auto"><h2>🌳 ডায়াগ্রামে পড়া</h2>
+<button id="g10" style="width:100%">Google দিয়ে লগ ইন করুন</button><p id="m10"></p>
+<button id="guest" style="width:100%">গেস্ট হিসেবে পড়ুন</button><div id="gq"></div></div></div>
+<script>
+(()=>{const gate=document.getElementById('gate10'),box=document.getElementById('gq');
+try{if(sessionStorage.getItem('guest10'))gate.style.display='none'}catch(e){}
+const Q=[['মানুষের রক্তের রং কী?','লাল','সবুজ','নীল'],['উদ্ভিদ প্রধানত কোথায় খাদ্য তৈরি করে?','পাতায়','ফুলে','ফলে'],['রক্ত পাম্প করে কোন অঙ্গ?','হৃদপিণ্ড','বৃক্ক','পাকস্থলী']];
+document.getElementById('guest').onclick=()=>{box.textContent='';let right=0;
+ Q.forEach(([q,...o])=>{const h=document.createElement('h3');h.textContent=q;box.append(h);let got=false;
+  o.map(t=>[Math.random(),t]).sort().forEach(([,t])=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='display:block;width:100%;margin-top:6px';
+   b.onclick=()=>{if(got)return;if(t!==o[0]){b.textContent=t+' ❌ আবার চেষ্টা করুন';return}got=true;b.textContent=t+' ✅';
+    if(++right===3){try{sessionStorage.setItem('guest10','1')}catch(e){}gate.style.display='none'}};box.append(b)})})};})();
+</script>
+<script type="module">
+const gate=document.getElementById('gate10'),msg=document.getElementById('m10'),gin=document.getElementById('g10');
+const KEYS=['seen10','mark10','exam10','board10','pic10'];
+gin.onclick=()=>msg.textContent='লোড হচ্ছে, একটু পরে আবার চাপুন';
+try{
+ const base='https://www.gstatic.com/firebasejs/11.0.0/firebase-';
+ const {initializeApp}=await import(base+'app.js'),A=await import(base+'auth.js'),F=await import(base+'firestore.js');
+ const app=initializeApp({apiKey:"AIzaSyAv6ur0a2HNzO4xVtgTUtj9nDTXsGy1pZM",authDomain:"study-routine-85a5a.firebaseapp.com",projectId:"study-routine-85a5a",appId:"1:660480408452:web:4d3e3c951ba9186d4dbbd1"});
+ const auth=A.getAuth(app),db=F.getFirestore(app),raw=localStorage.setItem.bind(localStorage);
+ let ref=null;
+ const snapshot=()=>Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)||'']));
+ Storage.prototype.setItem=new Proxy(Storage.prototype.setItem,{apply(f,t,a){Reflect.apply(f,t,a);if(ref&&t===localStorage&&KEYS.includes(a[0]))F.setDoc(ref,snapshot()).catch(()=>{})}});
+ msg.textContent='';
+ gin.onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>msg.textContent='লগ ইন হয়নি: '+e.code);
+ const out=document.createElement('button');out.textContent='লগ আউট';out.style.cssText='display:none;margin:12px auto';
+ out.onclick=async()=>{ref=null;await A.signOut(auth);KEYS.forEach(k=>localStorage.removeItem(k));location.reload()};
+ document.querySelector('main').append(out);
+ A.onAuthStateChanged(auth,async u=>{if(!u)return;gate.style.display='none';out.style.display='block';window.setUser10(u.displayName,u.photoURL);
+  try{const r=F.doc(db,'bio',u.uid),s=await F.getDoc(r);
+   if(s.exists()){let changed=false;KEYS.forEach(k=>{const v=s.data()[k];if(v&&v!==localStorage.getItem(k)){raw(k,v);changed=true}});ref=r;if(changed)location.reload()}
+   else{ref=r;await F.setDoc(r,snapshot())}
+  }catch(e){console.warn(e.code)}});
+}catch(e){msg.textContent='লগ ইন লোড হয়নি, গেস্ট হিসেবে পড়ুন'}
+</script>
+<script>
+(()=>{const bar=document.createElement('label'),img=document.createElement('img'),name=document.createElement('b'),file=document.createElement('input');
+bar.style.cssText='display:flex;align-items:center;gap:12px;margin-top:12px;cursor:pointer';img.alt='প্রোফাইল ছবি';img.referrerPolicy='no-referrer';img.style.cssText='width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #2f8f4e';
+file.type='file';file.accept='image/*';file.hidden=true;bar.append(img,name,file);document.querySelector('header').after(bar);
+const blank='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><text x="32" y="46" font-size="40" text-anchor="middle">🎓</text></svg>');
+let google='';const own=()=>{try{return localStorage.getItem('pic10')}catch(e){return''}};
+window.setUser10=(n,u)=>{google=u||'';name.textContent=(n||'শিক্ষার্থী')+' · ছবি বদলাতে চাপুন';img.src=own()||google||blank};
+window.setUser10('গেস্ট','');
+file.onchange=()=>{const f=file.files[0];if(!f)return;const r=new FileReader(),i=new Image();
+ i.onload=()=>{const c=document.createElement('canvas'),m=Math.min(i.width,i.height);c.width=c.height=200;c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,200,200);const d=c.toDataURL('image/jpeg',.8);try{localStorage.setItem('pic10',d)}catch(e){}img.src=d};
+ r.onload=()=>i.src=r.result;r.readAsDataURL(f)};})();
+</script>
 </body>
 </html>
